@@ -12,7 +12,7 @@ export default defineConfig({
     },
     resolve: {
         alias: {
-            "vue-i18n": "vue-i18n/dist/vue-i18n.cjs.js"
+            "vue-i18n": "vue-i18n/dist/vue-i18n.esm-bundler.js"
         }
     }
 }).withPlugins(
