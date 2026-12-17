@@ -1,6 +1,5 @@
 {
   "options": {
-    "phpVersion": "8.2",
-    "phpExtensions": ["ctype", "curl", "dom", "exif", "fileinfo", "filter", "hash", "mbstring", "openssl", "pcre", "pdo", "pdo_mysql", "redis", "session", "tokenizer", "xml", "zip"]
+    "phpVersion": "8.2"
   }
 }
