@@ -11,6 +11,17 @@ import { VTooltip } from 'v-tooltip'
 
 const app = createApp(App)
 
+// Create i18n instance immediately so window.i18n is available
+// before any store modules execute their top-level code.
+const i18n = createI18n({
+  legacy: false,
+  locale: 'en',
+  fallbackLocale: 'en',
+  globalInjection: true,
+  messages,
+})
+window.i18n = i18n
+
 export default class Crater {
   constructor() {
     this.bootingCallbacks = []
@@ -29,6 +40,10 @@ export default class Crater {
 
   addMessages(moduleMessages = []) {
     _.merge(this.messages, moduleMessages)
+    // Keep the live i18n instance in sync with any late-added messages
+    Object.keys(moduleMessages).forEach((locale) => {
+      i18n.global.mergeLocaleMessage(locale, moduleMessages[locale])
+    })
   }
 
   start() {
@@ -37,16 +52,6 @@ export default class Crater {
     defineGlobalComponents(app)
 
     app.provide('$utils', utils)
-
-    const i18n = createI18n({
-      legacy: false,
-      locale: 'en',
-      fallbackLocale: 'en',
-      globalInjection: true,
-      messages: this.messages,
-    })
-
-    window.i18n = i18n
 
     const { createPinia } = window.pinia
 
